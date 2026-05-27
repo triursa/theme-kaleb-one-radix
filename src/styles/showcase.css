@@ -1,0 +1,108 @@
+/* Showcase-specific overrides — minimal, since Radix Themes handles styling */
+:root {
+  --showcase-sidebar-width: 220px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Smooth section transitions */
+.section-enter {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section spacing */
+.showcase-section {
+  margin-bottom: var(--space-6);
+}
+
+.showcase-section > h2 {
+  margin-bottom: var(--space-4);
+}
+
+.showcase-section > h3 {
+  margin-bottom: var(--space-3);
+}
+
+/* Code blocks in export */
+.code-block {
+  background: var(--gray-a3);
+  border-radius: var(--radius-3);
+  padding: var(--space-4);
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  position: relative;
+}
+
+.code-block pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-button {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+/* Sidebar */
+.sidebar-nav-item {
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border-radius: var(--radius-2);
+}
+
+.sidebar-nav-item:hover {
+  background-color: var(--gray-a3);
+}
+
+.sidebar-nav-item[data-active="true"] {
+  background-color: var(--accent-a4);
+  color: var(--accent-9);
+}
+
+/* Palette card */
+.palette-card {
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 2px solid transparent;
+  border-radius: var(--radius-3);
+  padding: var(--space-3);
+}
+
+.palette-card:hover {
+  border-color: var(--accent-a5);
+}
+
+.palette-card[data-active="true"] {
+  border-color: var(--accent-9);
+  background-color: var(--accent-a2);
+}
+
+/* Grid helpers */
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.component-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
