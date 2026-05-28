@@ -1,15 +1,21 @@
 import React from 'react'
 import { Box, Flex, Text, Separator } from '@radix-ui/themes'
 
-const sections = [
+export const sections = [
   { id: 'components', label: 'Components', icon: '🧩' },
   { id: 'compositions', label: 'Compositions', icon: '🏗️' },
   { id: 'export', label: 'Code Export', icon: '📋' },
 ]
 
-export function Sidebar({ activeSection, onSectionChange }) {
+export function Sidebar({ activeSection, onSectionChange, onClose }) {
+  const handleSectionClick = (id) => {
+    onSectionChange(id)
+    onClose?.()
+  }
+
   return (
     <Box
+      className="showcase-sidebar"
       style={{
         width: 'var(--showcase-sidebar-width, 220px)',
         borderRight: '1px solid var(--gray-a5)',
@@ -24,7 +30,7 @@ export function Sidebar({ activeSection, onSectionChange }) {
             key={section.id}
             className="sidebar-nav-item"
             data-active={activeSection === section.id}
-            onClick={() => onSectionChange(section.id)}
+            onClick={() => handleSectionClick(section.id)}
             p="2"
           >
             <Flex align="center" gap="2">

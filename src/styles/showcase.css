@@ -10,6 +10,8 @@
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Smooth section transitions */
@@ -44,6 +46,7 @@ body {
   font-size: 13px;
   line-height: 1.6;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   position: relative;
 }
 
@@ -64,6 +67,9 @@ body {
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
   border-radius: var(--radius-2);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 .sidebar-nav-item:hover {
@@ -96,8 +102,10 @@ body {
 /* Grid helpers */
 .component-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-4);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .component-row {
@@ -105,4 +113,67 @@ body {
   align-items: center;
   gap: var(--space-2);
   flex-wrap: wrap;
+}
+
+/* Palette dropdown trigger — mobile */
+.palette-dropdown-trigger {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ==========================================================================
+   RESPONSIVE — Mobile-first
+
+   Base styles target compact/mobile. Overrides at 768px+ for desktop.
+   ========================================================================== */
+
+/* MEDIUM+ (≥768px) — sidebar visible, multi-column grids, full header */
+@media (min-width: 768px) {
+  .component-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .code-block {
+    font-size: var(--space-3);
+  }
+
+  /* Sidebar dialog is not used on desktop — native sidebar rendered by JS */
+}
+
+/* Dialog sidebar overrides — ensure full-height slide-in on mobile */
+.sidebar-dialog {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  max-width: 85vw !important;
+  width: 280px !important;
+  border-radius: 0 var(--radius-4) var(--radius-4) 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Ensure sidebar inside Dialog has no border-right (it's the dialog edge) */
+.showcase-sidebar {
+  width: 100% !important;
+  border-right: none !important;
+  min-height: 100%;
+}
+
+/* Radix Dialog overlay — dim the background */
+[data-state="open"] ~ .rt-DialogOverlay {
+  background-color: var(--gray-a8) !important;
+}
+
+/* Header touch targets on compact */
+.showcase-header button,
+.showcase-header [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Table horizontal scroll guard */
+.rt-TableRoot {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
